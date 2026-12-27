@@ -3,7 +3,6 @@ const form = document.getElementById("form");
 const input = document.getElementById("input");
 const send = document.getElementById("send");
 const clear = document.getElementById("clear");
-const statusText = document.getElementById("status");
 const suggestions = document.getElementById("suggestions");
 const welcome = document.getElementById("welcome");
 const scroller = document.getElementById("scroll");
@@ -64,9 +63,6 @@ async function sendMessage(text) {
     history.push({ role: "model", text: data.reply });
     typing.remove();
     addMessage(format(data.reply), "bot");
-    const online = data.source === "gemini";
-    statusText.className = online ? "online" : "offline";
-    statusText.textContent = online ? "Online" : "Offline";
   } catch {
     history.pop();
     typing.remove();
